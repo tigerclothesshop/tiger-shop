@@ -196,6 +196,7 @@
       .contact p{ color:var(--muted); margin:0 0 20px; font-size:14px; line-height:1.7; }
       .contact-grid{ display:grid; gap:16px; grid-template-columns:1fr; }
       @media (min-width:640px){ .contact-grid{ grid-template-columns:1fr 1fr; } }
+      @media (min-width:960px){ .contact-grid{ grid-template-columns:1fr 1fr 1fr; } }
       .contact-card{
         background:var(--card); border:1px solid var(--card-line); border-radius:var(--radius);
         padding:20px; text-align:center;
@@ -268,6 +269,12 @@
           <div class="handle">Tiger Shop 社群</div>
           <img src="assets/line.jpg" alt="Tiger Shop LINE 社群 QR 碼" loading="lazy" />
           <div class="tip">用 LINE 掃描 QR 碼加入社群</div>
+        </div>
+        <div class="contact-card">
+          <h3>Telegram</h3>
+          <div class="handle">@REALSHIT6666</div>
+          <img src="assets/telegram.jpg" alt="Tiger Shop Telegram QR 碼，帳號 REALSHIT6666" loading="lazy" />
+          <div class="tip">用手機相機掃描 QR 碼，或在 Telegram 搜尋 @REALSHIT6666</div>
         </div>
       </div>
     </section>
@@ -512,6 +519,8 @@
         });
         brandChipsEl.innerHTML = bh;
         var html = '<button type="button" class="chip' + (state.cat==="ALL" ? " active":"") + '" data-cat="ALL">全部<span class="n">' + brandTotal() + '</span></button>';
+        var femaleN = ITEMS.filter(function(it){ return (state.brand==="ALL" || it.brand===state.brand) && it.title.indexOf("FEMALE") !== -1; }).length;
+        if (femaleN) html += '<button type="button" class="chip' + (state.cat==="FEMALE" ? " active":"") + '" data-cat="FEMALE">女款<span class="n">' + femaleN + '</span></button>';
         catList().forEach(function(c){
           html += '<button type="button" class="chip' + (state.cat===c.type ? " active":"") + '" data-cat="' + c.type + '">' + c.zh + '<span class="n">' + c.n + '</span></button>';
         });
@@ -522,7 +531,8 @@
         var q = state.q.trim().toLowerCase();
         return ITEMS.filter(function(it){
           if (state.brand !== "ALL" && it.brand !== state.brand) return false;
-          if (state.cat !== "ALL" && it.type !== state.cat) return false;
+          if (state.cat === "FEMALE" && it.title.indexOf("FEMALE") === -1) return false;
+          if (state.cat !== "ALL" && state.cat !== "FEMALE" && it.type !== state.cat) return false;
           if (!q) return true;
           return it.code.toLowerCase().indexOf(q) !== -1
               || it.title.toLowerCase().indexOf(q) !== -1
@@ -543,7 +553,7 @@
           + '<div class="info">'
           + '<div class="code">' + it.code + '</div>'
           + '<div class="title">' + it.title + '</div>'
-          + '<div class="meta"><span class="tag">' + it.zh + '</span>'
+          + '<div class="meta"><span class="tag">' + it.zh + '</span>' + (it.title.indexOf("FEMALE") !== -1 ? '<span class="tag">女款</span>' : '')
           + '<span class="zoom-hint">點圖放大 ▾</span></div>'
           + '</div></article>';
       }
